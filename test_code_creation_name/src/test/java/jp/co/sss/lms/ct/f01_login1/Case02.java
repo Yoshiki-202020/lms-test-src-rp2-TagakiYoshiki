@@ -64,7 +64,7 @@ public class Case02 {
 	@Order(2)
 	@DisplayName("テスト02 DBに登録されていないユーザーでログイン")
 	void test02() {
-		//TODO実施
+
 		webDriver.findElement(By.id("loginId")).sendKeys("StudentAA00");
 		webDriver.findElement(By.id("password")).sendKeys("StudentAA00");
 
