@@ -108,10 +108,6 @@ public class Case05 {
 	void test05() {
 		webDriver.findElement(By.name("keyword")).sendKeys("申し込み");
 
-		getEvidence(new Object() {
-
-		});
-
 		webDriver.findElement(By.cssSelector("input[type='submit']")).click();
 
 		visibilityTimeout(By.cssSelector("table tbody tr"), 5);
