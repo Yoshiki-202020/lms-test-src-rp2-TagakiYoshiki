@@ -129,18 +129,21 @@ public class Case06 {
 	@DisplayName("テスト06 検索結果の質問をクリックしその回答を表示")
 	void test06() {
 		List<WebElement> faqList = webDriver.findElements(By.cssSelector("table tbody tr dt span:nth-child(2)"));
-		faqList.get(0).click();
-		faqList.get(1).click();
-
 		List<WebElement> faqAnswerList = webDriver.findElements(By.cssSelector("table tbody tr dd span:nth-child(2)"));
+		faqList.get(0).click();
 		assertEquals("受講者の退職や解雇等、やむを得ない事情による途中終了に関してなど、事情をお伺いした上で、協議という形を取らせて頂きます。 弊社営業担当までご相談下さい。",
 				faqAnswerList.get(0).getText());
-		assertEquals("営業担当がいる場合は、営業担当までご連絡ください。 申し込み方法についてご案内させていただきます。 なお、弊社営業営業がいない場合は、東京ITスクール運営事務局までご連絡いただけると幸いです。",
-				faqAnswerList.get(1).getText());
 
 		getEvidence(new Object() {
 
 		}, "1");
+
+		faqList.get(1).click();
+
+		scrollTo("100");
+
+		assertEquals("営業担当がいる場合は、営業担当までご連絡ください。 申し込み方法についてご案内させていただきます。 なお、弊社営業営業がいない場合は、東京ITスクール運営事務局までご連絡いただけると幸いです。",
+				faqAnswerList.get(1).getText());
 
 		getEvidence(new Object() {
 
